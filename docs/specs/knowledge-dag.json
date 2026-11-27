@@ -1,0 +1,555 @@
+{
+  "schema": "archon-pulse-knowledge-dag/v1",
+  "project_slug": "archon-pulse",
+  "project_id": "proj_xd5glidyhdre7dpgbkmv47uoum",
+  "source_base_commit": "a60d2de03e2cccf1d13881bd19c4e144ba87bc48",
+  "recorded_at": "2026-11-27",
+  "acceptance_boundary": "Accepted inventory and exact contract sources; deferred designs and external adoption remain explicitly unimplemented/unverified.",
+  "nodes": [
+    {
+      "key": "AXIOM-001",
+      "entity_id": "ent_drhu3l6uzooukki6gkpa7dmv4m",
+      "revision_id": "rev_3opgho2bdrsfrvnnhx23up2loa",
+      "title": "Archon Pulse: desired facts, stable seats and explicit authority boundaries",
+      "maturity": "prose",
+      "supports": [],
+      "sources": [],
+      "id": "root"
+    },
+    {
+      "key": "SPEC-002",
+      "entity_id": "ent_kbbsi36il7wmla4jovoovvfnaq",
+      "revision_id": "rev_z7vqqo4ignjfv2bp2tvpb6q4si",
+      "title": "Product cards, stable seats and preservation architecture",
+      "maturity": "prose",
+      "implementation": "mixed design and implemented subsets",
+      "supports": [
+        "AXIOM-001"
+      ],
+      "sources": [
+        {
+          "path": "docs/specs/product-card-identity-pulse-v1.md",
+          "sha256": "935a608f535274dec70378878e307c383fa1f4fb7094d4a058d6cf5f8471917f",
+          "bytes": 45690
+        }
+      ],
+      "id": "architecture"
+    },
+    {
+      "key": "SPEC-003",
+      "entity_id": "ent_fisrdux4zj37ibjwuibun32ome",
+      "revision_id": "rev_5uberqibymsrp5p5fxoybiepim",
+      "title": "V3.1 source reader and explicit compatibility",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-002"
+      ],
+      "sources": [
+        {
+          "path": "docs/validator.md",
+          "sha256": "cef9665ced7150ee13960ad488bfaf9f4ce79035e5130b8c9afce0d58ec186b0",
+          "bytes": 11326
+        },
+        {
+          "path": "docs/format-v4-outline.md",
+          "sha256": "bbd7c728698457f805390ae5f3653b6e23afbc0b0ed301281d7b564246cbed18",
+          "bytes": 10116
+        }
+      ],
+      "id": "legacy"
+    },
+    {
+      "key": "SPEC-004",
+      "entity_id": "ent_jngy3m4cityu6wybfq5gtidvw4",
+      "revision_id": "rev_frtrll2wjycenvt7l3rj36aybq",
+      "title": "Complete closed product-card/v4 format and admission premises",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-003"
+      ],
+      "sources": [
+        {
+          "path": "docs/format-v4.md",
+          "sha256": "e31816d0832aeeb2200560bf9cf764bcb6f2c2b418f680d733dba20babbd6f34",
+          "bytes": 24263
+        }
+      ],
+      "id": "v4"
+    },
+    {
+      "key": "CONF-001",
+      "entity_id": "ent_dsfyarkelydszftcgnz5o7rlta",
+      "revision_id": "rev_5np7jfvjkm22d44gv2hujuelae",
+      "title": "Versioned conformance corpus and refusal oracles",
+      "maturity": "vectors",
+      "implementation": "implemented v4 vectors; signed-caller vectors are illustrative",
+      "supports": [
+        "SPEC-004"
+      ],
+      "sources": [
+        {
+          "path": "docs/specs/conformance-v1.json",
+          "sha256": "06227aa4f650d00261b4930f857c15c643f6666674a39b0cbbfdedcaa88adc40",
+          "bytes": 25969
+        },
+        {
+          "path": "docs/fixtures/v4/full/VECTORS.md",
+          "sha256": "aaccb4249a72a48e9fe3fbc0c053c2755054e7a97928b0de890152d2178c6d69",
+          "bytes": 12217
+        },
+        {
+          "path": "docs/fixtures/v4/full/coverage.json",
+          "sha256": "dc6673525ce7d1f323160a38b881fb78d754d33661364ba35d275ebec69f85e6",
+          "bytes": 4337
+        },
+        {
+          "path": "internal/cardv4/testdata/vector-oracles.json",
+          "sha256": "a2044e36c458f215da7d923962ba1730a40f10cc2f01898189f3a3cb005a522c",
+          "bytes": 4601
+        },
+        {
+          "path": "internal/cardv4/testdata/negative-oracles.json",
+          "sha256": "e3c70bdf594b4a02df4b59576766f467ad3179610465dc726493b4963b585d11",
+          "bytes": 995
+        }
+      ],
+      "id": "vectors"
+    },
+    {
+      "key": "SPEC-005",
+      "entity_id": "ent_4qwwnkmi33ddndl34ljdawzxpa",
+      "revision_id": "rev_haaapet5kjfeemd6sixjeofb3q",
+      "title": "Read-only validation, rooted layout and deterministic diagnostics",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-004",
+        "CONF-001"
+      ],
+      "sources": [
+        {
+          "path": "docs/validator.md",
+          "sha256": "cef9665ced7150ee13960ad488bfaf9f4ce79035e5130b8c9afce0d58ec186b0",
+          "bytes": 11326
+        }
+      ],
+      "id": "validator"
+    },
+    {
+      "key": "SPEC-006",
+      "entity_id": "ent_k26rkks6u2g7pgo5bku4hnuunu",
+      "revision_id": "rev_myog53aisvxpeci2tvsv4vymbe",
+      "title": "Explicit conversion and atomic publication",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-005"
+      ],
+      "sources": [
+        {
+          "path": "docs/converter.md",
+          "sha256": "f490160fdff3bde9532f94567b8c2bdae1fa52f448d7d762e87b247f578dee59",
+          "bytes": 7643
+        }
+      ],
+      "id": "converter"
+    },
+    {
+      "key": "SPEC-007",
+      "entity_id": "ent_krsrn4q3dn37csotrzewadnzru",
+      "revision_id": "rev_josyovhu33rsbazd7ckw4scvw4",
+      "title": "Read-only pilot delta and exact rollback verification",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-006"
+      ],
+      "sources": [
+        {
+          "path": "docs/change-check.md",
+          "sha256": "b4cb9d0566443ba20f62d08a111a365ef1ebae957481ba16b253f0058a036dd5",
+          "bytes": 4948
+        }
+      ],
+      "id": "change"
+    },
+    {
+      "key": "SPEC-008",
+      "entity_id": "ent_yu45ewu53ay4kwdbrlviyi45aa",
+      "revision_id": "rev_qu6jmswnbgkbwesm6fc5lrv4bq",
+      "title": "Explicit local unsigned self query and trusted input custody",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-005"
+      ],
+      "sources": [
+        {
+          "path": "docs/pulse.md",
+          "sha256": "60fe3580d462c28bf598dbcff84b8cc82e6cdf345aa4aab5abd3db342ec813ac",
+          "bytes": 28199
+        },
+        {
+          "path": "agents/skills/swarma-pulse/references/query-contract.md",
+          "sha256": "7d5251a3db0ee4d14ccc0faeac86b8b10f100f092bc45bc589ff360538c09a23",
+          "bytes": 34618
+        },
+        {
+          "path": "docs/specs/history/local-unsigned-mvp-20261031.md",
+          "sha256": "d15030c7016535dc6937344658a34f417635db35cadc7e23545105321c64fcfa",
+          "bytes": 5084
+        }
+      ],
+      "id": "self"
+    },
+    {
+      "key": "SPEC-009",
+      "entity_id": "ent_siyyltpx6vzsy3dqz3f2f6iipe",
+      "revision_id": "rev_bjilmlrlimlwsau3y2diatrpr4",
+      "title": "Legacy declared self environment and launch-coordinate boundary",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-008"
+      ],
+      "sources": [
+        {
+          "path": "docs/pulse.md",
+          "sha256": "60fe3580d462c28bf598dbcff84b8cc82e6cdf345aa4aab5abd3db342ec813ac",
+          "bytes": 28199
+        },
+        {
+          "path": "docs/specs/history/discovery-environment-20261102.md",
+          "sha256": "aab78e0bfb364c328d0227597394f3fe9899da2bcda46bb443477c0dfe5e41d1",
+          "bytes": 29515
+        }
+      ],
+      "id": "environment"
+    },
+    {
+      "key": "SPEC-010",
+      "entity_id": "ent_tmpqguklendrmsodmhfscyjdhu",
+      "revision_id": "rev_7suk4bsfg4iogtlibmwm6nbbma",
+      "title": "Company inventory and explicit pinned-source discovery",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-009"
+      ],
+      "sources": [
+        {
+          "path": "docs/pulse.md",
+          "sha256": "60fe3580d462c28bf598dbcff84b8cc82e6cdf345aa4aab5abd3db342ec813ac",
+          "bytes": 28199
+        },
+        {
+          "path": "docs/specs/history/company-root-addendum-20261102.md",
+          "sha256": "1247c017e0302602b4709c3aa4b3adb44f0a7980ac44a80e21c600d440e20356",
+          "bytes": 4818
+        }
+      ],
+      "id": "discovery"
+    },
+    {
+      "key": "SPEC-011",
+      "entity_id": "ent_fk44rdovjxufh523dyfwvoljui",
+      "revision_id": "rev_krfsea2urrhby6n5ytblmnymgi",
+      "title": "Caller-relative hierarchy and external-parent boundaries",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-008",
+        "SPEC-010"
+      ],
+      "sources": [
+        {
+          "path": "docs/pulse.md",
+          "sha256": "60fe3580d462c28bf598dbcff84b8cc82e6cdf345aa4aab5abd3db342ec813ac",
+          "bytes": 28199
+        },
+        {
+          "path": "docs/specs/history/hierarchy-20261111.md",
+          "sha256": "eebd29ce97983a7ec8242841c8b07263abca069ea49adae4c07ec87601cd59f5",
+          "bytes": 2830
+        }
+      ],
+      "id": "hierarchy"
+    },
+    {
+      "key": "SPEC-012",
+      "entity_id": "ent_l4fo7ysv2q4pgo7dffbx6cbebu",
+      "revision_id": "rev_5vl7mhsvibzffguolkp4gkmsee",
+      "title": "Paired room metadata and declaration preservation",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-004"
+      ],
+      "sources": [
+        {
+          "path": "docs/format-v4.md",
+          "sha256": "e31816d0832aeeb2200560bf9cf764bcb6f2c2b418f680d733dba20babbd6f34",
+          "bytes": 24263
+        },
+        {
+          "path": "docs/specs/history/rooms-20261111.md",
+          "sha256": "bc9d1827adebd065e95f4a33eaec6b8548fba425cb09b2fcbb8b720e1bc26b8f",
+          "bytes": 2255
+        }
+      ],
+      "id": "rooms"
+    },
+    {
+      "key": "SPEC-013",
+      "entity_id": "ent_z2ksgqpxd3sx5akxceqjgrvd7q",
+      "revision_id": "rev_2czcso3qqbg25kr6epvkjfdwp4",
+      "title": "Declared directed DM descriptors and exact room routes",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-011",
+        "SPEC-012"
+      ],
+      "sources": [
+        {
+          "path": "docs/pulse.md",
+          "sha256": "60fe3580d462c28bf598dbcff84b8cc82e6cdf345aa4aab5abd3db342ec813ac",
+          "bytes": 28199
+        },
+        {
+          "path": "docs/specs/history/routes-20261111.md",
+          "sha256": "f8572479b2a8acc819832cbc2c0f525fe968e5c8567a7b1343f2b5e6996448d1",
+          "bytes": 3961
+        }
+      ],
+      "id": "routes"
+    },
+    {
+      "key": "SPEC-014",
+      "entity_id": "ent_pabroaeym6y2pspaa2rwkfpn6a",
+      "revision_id": "rev_ymbglasyegede4fqx4vor234fy",
+      "title": "Canonical declared public descriptors and key-purpose separation",
+      "maturity": "vectors",
+      "implementation": "implemented public point validation only",
+      "supports": [
+        "SPEC-004"
+      ],
+      "sources": [
+        {
+          "path": "docs/format-v5.md",
+          "sha256": "e16fd6edd5c24f21905eba22b349a338ab445baa410e5af666b453a1c1ec638d",
+          "bytes": 16739
+        },
+        {
+          "path": "docs/fixtures/identity-keys/README.md",
+          "sha256": "dd1d76ccaf87f854b96b27d5c9b8c80c6352ea4d0ff742a06e404fe16fb99a9c",
+          "bytes": 2086
+        }
+      ],
+      "id": "publickeys"
+    },
+    {
+      "key": "SPEC-015",
+      "entity_id": "ent_rsxcfynisfldg6r44ctiatsyqm",
+      "revision_id": "rev_j3tc5j3k6mtuuxtsyenupcyayi",
+      "title": "Product-card/v5 human membership and declared governance",
+      "maturity": "vectors",
+      "implementation": "implemented",
+      "supports": [
+        "SPEC-004",
+        "SPEC-014"
+      ],
+      "sources": [
+        {
+          "path": "docs/format-v5.md",
+          "sha256": "e16fd6edd5c24f21905eba22b349a338ab445baa410e5af666b453a1c1ec638d",
+          "bytes": 16739
+        },
+        {
+          "path": "docs/pulse-governance.md",
+          "sha256": "dfd2302927cb2d5efb232194ebca693a66a2359f4e4e491303eb79c63d14df37",
+          "bytes": 8046
+        },
+        {
+          "path": "docs/specs/history/governance-20261117.md",
+          "sha256": "d99556fc3bc7ecce962d86c8d7270afa51fdb7fe8222d6100fc6f22c1311fcb4",
+          "bytes": 21200
+        }
+      ],
+      "id": "governance"
+    },
+    {
+      "key": "SPEC-016",
+      "entity_id": "ent_3tmz2f4b227c5anviyxpppe4yu",
+      "revision_id": "rev_7x2qrbpf7327wjponm5ccjaxxe",
+      "title": "V5 self and bounded target environment projections",
+      "maturity": "vectors",
+      "implementation": "implemented reader; actual adoption separate",
+      "supports": [
+        "SPEC-015",
+        "SPEC-009"
+      ],
+      "sources": [
+        {
+          "path": "agents/skills/swarma-pulse/references/environment-v5.md",
+          "sha256": "65bdda29c358901009962e6d50c5ae0732e72da069be96aac1e194d932419dc5",
+          "bytes": 12054
+        },
+        {
+          "path": "docs/specs/history/environment-v5-20261118.md",
+          "sha256": "e103be499851b83cd4f150dcceea0e5fec2dee0928393489d84dfc86775b1a9e",
+          "bytes": 50467
+        }
+      ],
+      "id": "envv5"
+    },
+    {
+      "key": "SPEC-017",
+      "entity_id": "ent_zn64im5ebzll4zg4wvuhq2m5gy",
+      "revision_id": "rev_ua4qvht562vds5ekxkxxe6sg3i",
+      "title": "Owner naming decision and deferred compact resolver",
+      "maturity": "prose",
+      "implementation": "owner-selected naming; successor resolver unimplemented",
+      "supports": [
+        "SPEC-002"
+      ],
+      "sources": [
+        {
+          "path": "docs/specs/identity-names-v2.md",
+          "sha256": "dec33fe64d6a322ef1145d6d452cfd86c17adfe6489a1a5a4d1f8f7d3eb67ea7",
+          "bytes": 15260
+        },
+        {
+          "path": "docs/fixtures/identity-names-v2.json",
+          "sha256": "a64e3e29e544b4e65e53681b8779c078bc67128cfa9d33ce65c1a2ed54610534",
+          "bytes": 6838
+        },
+        {
+          "path": "agents/skills/swarma-pulse/references/naming.md",
+          "sha256": "d208c0ff582d1c02675537da75f7e813815d8bdd9a789dc70e9ca44c963e6e32",
+          "bytes": 2101
+        }
+      ],
+      "id": "naming"
+    },
+    {
+      "key": "SPEC-018",
+      "entity_id": "ent_q2mi7wsu33txxwfad45aa6kb5y",
+      "revision_id": "rev_3n4gv2zpyuguekarq532ncvlu4",
+      "title": "Deferred host, identity-key registry and cross-operator custody",
+      "maturity": "prose",
+      "implementation": "proposal; verifier and shared trust policy unimplemented",
+      "supports": [
+        "SPEC-002",
+        "SPEC-017"
+      ],
+      "sources": [
+        {
+          "path": "docs/specs/product-host-key-registry-v1.md",
+          "sha256": "28d1f03a257d367d13b64f91b7c3e2eadd196b583c4d7c75fe199cc481bf94ad",
+          "bytes": 29415
+        },
+        {
+          "path": "UNRESOLVED_QUESTIONS.md",
+          "sha256": "393ef96c6402d227f70e2b448802a78ef02538a32f77aad88147f306f00711d8",
+          "bytes": 7143
+        }
+      ],
+      "id": "hostkeys"
+    },
+    {
+      "key": "SPEC-019",
+      "entity_id": "ent_kuhpeeqiex3s7ceqbzwkvdczf4",
+      "revision_id": "rev_e5jxh6g75knch2vhma6o2nnqg4",
+      "title": "Historical signed-caller successor and protected source/visibility inputs",
+      "maturity": "prose",
+      "implementation": "historical accepted design; unimplemented; tentative v5 superseded",
+      "supports": [
+        "SPEC-018",
+        "SPEC-008"
+      ],
+      "sources": [
+        {
+          "path": "docs/specs/history/signed-successor-20261031.md",
+          "sha256": "fca863098a55ae76097f6a1b2866152ad7127d2e4dc57182fa576cacd984c657",
+          "bytes": 92120
+        }
+      ],
+      "id": "signed"
+    },
+    {
+      "key": "SPEC-020",
+      "entity_id": "ent_fo4sbtydwqwmmcouddy6vjwpum",
+      "revision_id": "rev_3u63fdjd7rw6y6pdofrcivhggi",
+      "title": "Deferred a2a/launcher integration and per-member migration gates",
+      "maturity": "prose",
+      "implementation": "external integration and real migration not qualified by this audit",
+      "supports": [
+        "SPEC-002",
+        "SPEC-017",
+        "SPEC-007"
+      ],
+      "sources": [
+        {
+          "path": "docs/specs/product-card-identity-pulse-v1.md",
+          "sha256": "935a608f535274dec70378878e307c383fa1f4fb7094d4a058d6cf5f8471917f",
+          "bytes": 45690
+        },
+        {
+          "path": "UNRESOLVED_QUESTIONS.md",
+          "sha256": "393ef96c6402d227f70e2b448802a78ef02538a32f77aad88147f306f00711d8",
+          "bytes": 7143
+        }
+      ],
+      "id": "migration"
+    },
+    {
+      "key": "SPEC-021",
+      "entity_id": "ent_3vgfgsgffw6tzoxmxazxwbadqm",
+      "revision_id": "rev_eyx4obwk7jjdb5xigdv2pvg5au",
+      "title": "Skill distribution, build attribution and external scratch discipline",
+      "maturity": "vectors",
+      "implementation": "implemented skill; live consumer adoption separate",
+      "supports": [
+        "SPEC-008"
+      ],
+      "sources": [
+        {
+          "path": "agents/skills/swarma-pulse/SKILL.md",
+          "sha256": "604c97d7fa402b0a7abcbd132e60e78e53ac54ab872636bd55c6a0e89e88103e",
+          "bytes": 18754
+        },
+        {
+          "path": "agents/skills/swarma-pulse/references/build-and-tools.md",
+          "sha256": "2706809788d3f9759d7dad21cee41a961e82cbfaa78d902e5b091291f6444e0e",
+          "bytes": 7606
+        }
+      ],
+      "id": "build"
+    },
+    {
+      "key": "REG-001",
+      "entity_id": "ent_2zoqpwtbvq235udrdbgjjhfwnu",
+      "revision_id": "rev_wqdkiiqnso4w3tr66id6xhnslm",
+      "title": "Open inputs and honest implementation/adoption boundary register",
+      "maturity": "prose",
+      "implementation": "maintained dependency register",
+      "supports": [
+        "SPEC-019",
+        "SPEC-020",
+        "SPEC-016",
+        "SPEC-021"
+      ],
+      "sources": [
+        {
+          "path": "UNRESOLVED_QUESTIONS.md",
+          "sha256": "393ef96c6402d227f70e2b448802a78ef02538a32f77aad88147f306f00711d8",
+          "bytes": 7143
+        }
+      ],
+      "id": "open"
+    }
+  ]
+}

@@ -46,6 +46,13 @@ Product-specific cards belong in their declared host project; the swarm host pro
 
 ## Build and run
 
+Allocate disposable output outside the checkout before using the examples:
+
+```sh
+pulse_scratch="$(mktemp -d "${TMPDIR:-/tmp}/pulse-work.XXXXXX")"
+mkdir -p "$pulse_scratch/bin"
+```
+
 Use Go 1.25.12 or a newer fixed toolchain (the Go 1.26 branch requires 1.26.5 or newer). This includes the rooted-filesystem fix for
 [CVE-2026-39822](https://github.com/golang/go/issues/79005); the module directive makes an older local-only compiler
 refuse the build. Native validation is tested on macOS arm64 with Go 1.25.12.
@@ -57,13 +64,12 @@ See the [point-validation contract](docs/format-v5.md#canonical-public-descripto
 [third-party notices](THIRD_PARTY_LICENSES.md). No language adapter, child process or network client is used by the validator.
 
 ```sh
-mkdir -p .temp/bin
-go build -o .temp/bin/card-v4-validate ./cmd/card-v4-validate
-.temp/bin/card-v4-validate \
+go build -o "$pulse_scratch/bin/card-v4-validate" ./cmd/card-v4-validate
+"$pulse_scratch/bin/card-v4-validate" \
   --source-manifest docs/fixtures/v4/full/manifest.json \
   --reservations docs/fixtures/v4/full/expectations.json \
   docs/fixtures/v4/full/converted-v4.json
-.temp/bin/card-v4-validate --version 3 docs/fixtures/v4/full/source-v3.json
+"$pulse_scratch/bin/card-v4-validate" --version 3 docs/fixtures/v4/full/source-v3.json
 ```
 
 The synthetic manifest and reservations are test premises, not real admissions. Actual inputs must be supplied through
@@ -79,10 +85,10 @@ Refusal writes one safe rule/indexed-location diagnostic to stderr and no stdout
 For an isolated synthetic conversion example:
 
 ```sh
-mkdir -p .temp/conversion/legacy-card .temp/conversion/aurora-host
-cp docs/fixtures/v4/full/source-v3.json .temp/conversion/legacy-card/product-card.yaml
-go build -o .temp/bin/card-v4-convert ./cmd/card-v4-convert
-.temp/bin/card-v4-convert --root .temp/conversion \
+mkdir -p "$pulse_scratch/conversion/legacy-card" "$pulse_scratch/conversion/aurora-host"
+cp docs/fixtures/v4/full/source-v3.json "$pulse_scratch/conversion/legacy-card/product-card.yaml"
+go build -o "$pulse_scratch/bin/card-v4-convert" ./cmd/card-v4-convert
+"$pulse_scratch/bin/card-v4-convert" --root "$pulse_scratch/conversion" \
   --source legacy-card/product-card.yaml \
   --inputs docs/fixtures/v4/full/expectations.json \
   --destination aurora-host/product-card.yaml
@@ -96,25 +102,25 @@ be confirmed; inspect the result before any retry. See [converter inputs and pub
 
 | Tool | Exact entry point | Output |
 | --- | --- | --- |
-| Go build | `go build -o .temp/bin/card-v4-validate ./cmd/card-v4-validate` | Ignored `.temp/bin/` executable |
-| Validator | `.temp/bin/card-v4-validate [options] card.yaml` | Verdict on stdout, safe refusal on stderr |
-| Converter build | `go build -o .temp/bin/card-v4-convert ./cmd/card-v4-convert` | Ignored `.temp/bin/` executable |
-| Converter | `.temp/bin/card-v4-convert --root ROOT --source SOURCE --inputs INPUTS --destination DESTINATION` | Explicit complete destination; fixed receipt or safe refusal |
-| Change-check build | `go build -o .temp/bin/card-v4-check-change ./cmd/card-v4-check-change` | Ignored `.temp/bin/` executable |
-| Change checker | `.temp/bin/card-v4-check-change --root ROOT --prior PRIOR --prior-sha256 HASH --candidate CANDIDATE --candidate-sha256 HASH --rollback ROLLBACK --rollback-sha256 HASH --pilot PRODUCT/MEMBER --source-manifest MANIFEST --reservations PREMISES` | Fixed receipt or safe refusal; no writes |
-| Pulse build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/pulse ./cmd/pulse` | Ignored `.temp/bin/` executable |
-| Build provenance | `git rev-parse HEAD`; `git status --porcelain`; `go version -m .temp/bin/pulse` | For an exact-commit claim, require `-trimpath=true`, clean source before/after build and `vcs.revision` matching the selected head with `vcs.modified=false`; a mismatching or missing stamp leaves attribution unverified |
-| Pulse query | `.temp/bin/pulse me --local-unsigned --card ABS --revision sha256:HASH --format json` | Self-only JSON or safe refusal; exact content pin and public `A2A_AGENT` context |
-| Declared environment | `.temp/bin/pulse me --local-unsigned --view environment --card ABS --revision sha256:HASH --format json` | Self-only v2 (legacy) or v6 (v5) declarations; no native-home lookup or launch |
-| Declared v5 target | `.temp/bin/pulse me --local-unsigned --view environment --member EXACT_ID --card ABS --revision sha256:HASH --format json` | v7 target-only declarations, actual caller unchanged; direct manager or explicit self only |
-| Caller discovery | `.temp/bin/pulse me --local-unsigned --view discovery --card ABS --revision sha256:HASH --sources ABS --sources-revision sha256:HASH --root ABS --format json` | v2 JSON from explicitly pinned local cards; no remote retrieval |
-| Declared routes | `.temp/bin/pulse me --local-unsigned --view routes --card ABS --revision sha256:HASH --format json` | v4 JSON with hierarchy, declared DM descriptors and room routes |
-| One-card hierarchy | `.temp/bin/pulse me --local-unsigned --view hierarchy --card ABS --revision sha256:HASH --format json` | v3 JSON with caller-relative relationships from one v3/v4 product card |
-| Declared governance | `.temp/bin/pulse me --local-unsigned --view governance --card ABS --revision sha256:HASH --format json` | v5 JSON with declared owner public records and meta-keeper reference from one v3/v4/v5 product card; no authority verification |
+| Go build | `go build -o "$pulse_scratch/bin/card-v4-validate" ./cmd/card-v4-validate` | Scratch executable outside the checkout |
+| Validator | `"$pulse_scratch/bin/card-v4-validate" [options] card.yaml` | Verdict on stdout, safe refusal on stderr |
+| Converter build | `go build -o "$pulse_scratch/bin/card-v4-convert" ./cmd/card-v4-convert` | Scratch executable outside the checkout |
+| Converter | `"$pulse_scratch/bin/card-v4-convert" --root ROOT --source SOURCE --inputs INPUTS --destination DESTINATION` | Explicit complete destination; fixed receipt or safe refusal |
+| Change-check build | `go build -o "$pulse_scratch/bin/card-v4-check-change" ./cmd/card-v4-check-change` | Scratch executable outside the checkout |
+| Change checker | `"$pulse_scratch/bin/card-v4-check-change" --root ROOT --prior PRIOR --prior-sha256 HASH --candidate CANDIDATE --candidate-sha256 HASH --rollback ROLLBACK --rollback-sha256 HASH --pilot PRODUCT/MEMBER --source-manifest MANIFEST --reservations PREMISES` | Fixed receipt or safe refusal; no writes |
+| Pulse build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$pulse_scratch/bin/pulse" ./cmd/pulse` | Scratch executable outside the checkout |
+| Build provenance | `git rev-parse HEAD`; `git status --porcelain`; `go version -m "$pulse_scratch/bin/pulse"` | For an exact-commit claim, require `-trimpath=true`, clean source before/after build and `vcs.revision` matching the selected head with `vcs.modified=false`; a mismatching or missing stamp leaves attribution unverified |
+| Pulse query | `"$pulse_scratch/bin/pulse" me --local-unsigned --card ABS --revision sha256:HASH --format json` | Self-only JSON or safe refusal; exact content pin and public `A2A_AGENT` context |
+| Declared environment | `"$pulse_scratch/bin/pulse" me --local-unsigned --view environment --card ABS --revision sha256:HASH --format json` | Self-only v2 (legacy) or v6 (v5) declarations; no native-home lookup or launch |
+| Declared v5 target | `"$pulse_scratch/bin/pulse" me --local-unsigned --view environment --member EXACT_ID --card ABS --revision sha256:HASH --format json` | v7 target-only declarations, actual caller unchanged; direct manager or explicit self only |
+| Caller discovery | `"$pulse_scratch/bin/pulse" me --local-unsigned --view discovery --card ABS --revision sha256:HASH --sources ABS --sources-revision sha256:HASH --root ABS --format json` | v2 JSON from explicitly pinned local cards; no remote retrieval |
+| Declared routes | `"$pulse_scratch/bin/pulse" me --local-unsigned --view routes --card ABS --revision sha256:HASH --format json` | v4 JSON with hierarchy, declared DM descriptors and room routes |
+| One-card hierarchy | `"$pulse_scratch/bin/pulse" me --local-unsigned --view hierarchy --card ABS --revision sha256:HASH --format json` | v3 JSON with caller-relative relationships from one v3/v4 product card |
+| Declared governance | `"$pulse_scratch/bin/pulse" me --local-unsigned --view governance --card ABS --revision sha256:HASH --format json` | v5 JSON with declared owner public records and meta-keeper reference from one v3/v4/v5 product card; no authority verification |
 | Go tests | `go test -p 2 -count=1 ./...` | All selected test lanes; isolated temporary fixtures |
 | Race checks | `go test -race -p 2 -count=1 ./...` | Race-enabled results for all packages |
 | Go vet | `go vet -p 2 ./...` | Static diagnostics |
-| Coverage | `go test -coverprofile=.temp/coverage.out ./...` | `.temp/coverage.out`; inspect with `go tool cover -func=.temp/coverage.out` |
+| Coverage | `go test -coverprofile="$pulse_scratch/coverage.out" ./...` | `"$pulse_scratch/coverage.out"`; inspect with `go tool cover -func="$pulse_scratch/coverage.out"` |
 | Git | `git diff --check`; `git verify-commit HEAD` | Whitespace/signature diagnostics |
 
 For Pulse, `-p 2` caps build parallelism and is output-neutral; checkout-path
@@ -133,6 +139,24 @@ roots. The helper canonicalizes only its allocated fixture path to handle platfo
 aliases such as macOS `/var`; deliberately unsafe test inputs remain unchanged.
 Run the full ordinary/race/vet lanes on both Linux and macOS for qualification.
 
+For the native macOS lane, an existing private `Library/Caches` ancestry can hold
+the fixtures without putting them in the checkout:
+
+```sh
+pulse_test_tmp="$(mktemp -d "$HOME/Library/Caches/pulse-tests.XXXXXX")"
+TMPDIR="$pulse_test_tmp" go test -p 2 -count=1 ./...
+TMPDIR="$pulse_test_tmp" go test -race -p 2 -count=1 ./...
+TMPDIR="$pulse_test_tmp" go vet -p 2 ./...
+```
+
+On other systems select an existing protected scratch parent under your custody.
+The input reader still checks every ancestor; creating a private child under a
+shared writable parent does not satisfy that contract.
+
 The optional v3 integration lane takes an explicit source without copying its values:
 `CARD_V3_INTEGRATION_INPUT=/absolute/path/product-card.yaml go test -count=1 ./internal/cardv4 -run TestV3SuppliedCard`.
 That lane checks the recorded 9-member, 8-project, 4-profile baseline; it is skipped when no input is selected.
+
+The [specification DAG](docs/specs/knowledge-dag.json) maps these contracts to
+accepted Axiloom knowledge revisions. Recovered [historical contracts](docs/specs/history/README.md)
+retain their exact provenance and remain distinct from current implementation documentation.

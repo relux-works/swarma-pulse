@@ -1,0 +1,77 @@
+{
+  "schema": "pulse-design-archive/v1",
+  "artifacts": [
+    {
+      "id": "signed-successor-20261031",
+      "path": "docs/specs/history/signed-successor-20261031.md",
+      "original_path": ".temp/SP-261031-01/successor-input-contract-candidate-02.md",
+      "sha256": "fca863098a55ae76097f6a1b2866152ad7127d2e4dc57182fa576cacd984c657",
+      "bytes": 92120,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "local-unsigned-mvp-20261031",
+      "path": "docs/specs/history/local-unsigned-mvp-20261031.md",
+      "original_path": ".task-board/.resources/TASK-261031-ut2kgb/specs/accepted-local-unsigned-v3-contract-01.md",
+      "sha256": "d15030c7016535dc6937344658a34f417635db35cadc7e23545105321c64fcfa",
+      "bytes": 5084,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "discovery-environment-20261102",
+      "path": "docs/specs/history/discovery-environment-20261102.md",
+      "original_path": ".task-board/.resources/TASK-261102-zcwc0y/contract/candidate-02.md",
+      "sha256": "aab78e0bfb364c328d0227597394f3fe9899da2bcda46bb443477c0dfe5e41d1",
+      "bytes": 29515,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "company-root-addendum-20261102",
+      "path": "docs/specs/history/company-root-addendum-20261102.md",
+      "original_path": ".task-board/.resources/TASK-261102-zcwc0y/contract/company-root-local-card-addendum-candidate-02.md",
+      "sha256": "1247c017e0302602b4709c3aa4b3adb44f0a7980ac44a80e21c600d440e20356",
+      "bytes": 4818,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "hierarchy-20261111",
+      "path": "docs/specs/history/hierarchy-20261111.md",
+      "original_path": ".task-board/.resources/TASK-261111-p5800b/hierarchy-core-contract-01.md",
+      "sha256": "eebd29ce97983a7ec8242841c8b07263abca069ea49adae4c07ec87601cd59f5",
+      "bytes": 2830,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "routes-20261111",
+      "path": "docs/specs/history/routes-20261111.md",
+      "original_path": ".task-board/.resources/TASK-261111-96divs/routes-contract-r3a.md",
+      "sha256": "f8572479b2a8acc819832cbc2c0f525fe968e5c8567a7b1343f2b5e6996448d1",
+      "bytes": 3961,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "rooms-20261111",
+      "path": "docs/specs/history/rooms-20261111.md",
+      "original_path": ".task-board/.resources/TASK-261111-c9ptxj/rooms-contract-r4b.md",
+      "sha256": "bc9d1827adebd065e95f4a33eaec6b8548fba425cb09b2fcbb8b720e1bc26b8f",
+      "bytes": 2255,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "governance-20261117",
+      "path": "docs/specs/history/governance-20261117.md",
+      "original_path": ".temp/TASK-261117-99dkfw/OWNER455-CARD-PULSE-CONTRACT-r2.md",
+      "sha256": "d99556fc3bc7ecce962d86c8d7270afa51fdb7fe8222d6100fc6f22c1311fcb4",
+      "bytes": 21200,
+      "status": "historical design record; consult current contracts"
+    },
+    {
+      "id": "environment-v5-20261118",
+      "path": "docs/specs/history/environment-v5-20261118.md",
+      "original_path": ".temp/TASK-261117-htb0w5/PULSE-V5-ENVIRONMENT-CONTRACT-SUCCESSOR-02.md",
+      "sha256": "e103be499851b83cd4f150dcceea0e5fec2dee0928393489d84dfc86775b1a9e",
+      "bytes": 50467,
+      "status": "historical design record; consult current contracts"
+    }
+  ]
+}
