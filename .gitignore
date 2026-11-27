@@ -2,3 +2,4 @@
 .task-board/
 .ctx/
 .DS_Store
+.axiloom.json
