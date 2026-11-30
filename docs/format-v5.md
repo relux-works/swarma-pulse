@@ -110,7 +110,7 @@ An owner authenticates their public data/change through the admitted intake. Pro
 Conversational agents may declare the closed `pulse-member-environment/v1`
 extension; human and service branches forbid it. Both governance and environment
 readers validate every supplied extension before selection. The
-[complete environment contract](../agents/skills/swarma-pulse/references/environment-v5.md)
+[complete environment contract](../agents/skills/haligward-pulse/references/environment-v5.md)
 defines selectors, source issues, coordinate syntax and the distinct self/target
 outputs. No execution, account registration or referenced-resource access follows
 from these declarations. Existing v3/v4 validation and conversion contracts are

@@ -1,9 +1,9 @@
-# swarma-pulse
+# Haligward Pulse (`haligward-pulse`)
 
 Third-party module notices are collected in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 and accompany binary distributions.
 
-Swarma-pulse defines product cards, stable member identities and the Pulse query for a member's peers, reports and
+Haligward Pulse defines product cards, stable member identities and the Pulse query for a member's peers, reports and
 superiors. Product cards describe desired teams and project locations; they do not launch members or store live state.
 
 The [specification](docs/specs/product-card-identity-pulse-v1.md), [v4 format](docs/format-v4.md) and
@@ -13,7 +13,7 @@ The Go read-only validator implements static v4 validation and the v3.1 source-r
 The optional [desired-change checker](docs/change-check.md) verifies a pinned candidate and exact rollback without writing.
 The read-only [Pulse member query](docs/pulse.md) preserves its local unsigned v3/v4 self-only default.
 Add `--view environment` for declared profile, runtime and launch coordinates from one v3/v5 product or v1 company card.
-V5 also supports an [explicit self or direct-child target](agents/skills/swarma-pulse/references/environment-v5.md)
+V5 also supports an [explicit self or direct-child target](agents/skills/haligward-pulse/references/environment-v5.md)
 with `--member EXACT_ID`, keeping the actual caller separate from the selected subject.
 Explicit `--view discovery` composes pinned local sources for same-level peers, superiors and reports, with unresolved boundaries.
 Use `--view hierarchy` for the same caller-relative relationships from one pinned v3 or v4 product card,
@@ -29,11 +29,13 @@ external even when its alias matches a local member ID. Discovery now accepts
 these cards with an external boundary instead of reporting `relation_conflict`;
 all other discovery output remains unchanged.
 Company cards inventory products and their card-relative host/card references; discovery never fetches remote inventory.
-It uses `A2A_AGENT` as unverified context and reports `caller not cryptographically verified; single-user local trust`.
+It uses the first non-empty `HALIGWARD_PULSE_AGENT`, `ARCHON_PULSE_AGENT`,
+`SWARMA_PULSE_AGENT`, or `A2A_AGENT` as unverified context and reports `caller not cryptographically verified; single-user local trust`.
+The legacy `archon-pulse` / `swarma-pulse` names remain in historical records and compatibility variables.
 Account migration and service/session launch remain separate operations.
-The repository-owned [Pulse usage skill](agents/skills/swarma-pulse/SKILL.md) explains the shipped query views, explicit
-inputs, source/trust limits and nearby refusals. Project-local `.codex/skills/swarma-pulse` and
-`.claude/skills/swarma-pulse` links reference that source; environment packaging and profile adoption remain separate.
+The repository-owned [Pulse usage skill](agents/skills/haligward-pulse/SKILL.md) explains the shipped query views, explicit
+inputs, source/trust limits and nearby refusals. Project-local `.codex/skills/haligward-pulse` and
+`.claude/skills/haligward-pulse` links reference that source; environment packaging and profile adoption remain separate.
 [Open inputs](UNRESOLVED_QUESTIONS.md) describe their remaining prerequisites.
 The [host and identity-key registry proposal](docs/specs/product-host-key-registry-v1.md) compares product-scoped Pulse
 contexts, operator-owned public keys and shared-product hosting. It is a specification draft; `pulse verify` is not implemented.
@@ -45,6 +47,12 @@ retain their exact mapping until an explicit per-member cutover.
 Product-specific cards belong in their declared host project; the swarm host project is `swarma-host`.
 
 ## Build and run
+
+The canonical CLI entrypoint is `cmd/haligward-pulse`; `cmd/pulse` remains a
+compatibility entrypoint with the same behavior. Caller context uses the first
+non-empty value in `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` →
+`SWARMA_PULSE_AGENT` → `A2A_AGENT`. All four are unverified local claims under
+`single-user local trust`, never cryptographic proof.
 
 Allocate disposable output outside the checkout before using the examples:
 
@@ -108,15 +116,16 @@ be confirmed; inspect the result before any retry. See [converter inputs and pub
 | Converter | `"$pulse_scratch/bin/card-v4-convert" --root ROOT --source SOURCE --inputs INPUTS --destination DESTINATION` | Explicit complete destination; fixed receipt or safe refusal |
 | Change-check build | `go build -o "$pulse_scratch/bin/card-v4-check-change" ./cmd/card-v4-check-change` | Scratch executable outside the checkout |
 | Change checker | `"$pulse_scratch/bin/card-v4-check-change" --root ROOT --prior PRIOR --prior-sha256 HASH --candidate CANDIDATE --candidate-sha256 HASH --rollback ROLLBACK --rollback-sha256 HASH --pilot PRODUCT/MEMBER --source-manifest MANIFEST --reservations PREMISES` | Fixed receipt or safe refusal; no writes |
-| Pulse build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$pulse_scratch/bin/pulse" ./cmd/pulse` | Scratch executable outside the checkout |
-| Build provenance | `git rev-parse HEAD`; `git status --porcelain`; `go version -m "$pulse_scratch/bin/pulse"` | For an exact-commit claim, require `-trimpath=true`, clean source before/after build and `vcs.revision` matching the selected head with `vcs.modified=false`; a mismatching or missing stamp leaves attribution unverified |
-| Pulse query | `"$pulse_scratch/bin/pulse" me --local-unsigned --card ABS --revision sha256:HASH --format json` | Self-only JSON or safe refusal; exact content pin and public `A2A_AGENT` context |
-| Declared environment | `"$pulse_scratch/bin/pulse" me --local-unsigned --view environment --card ABS --revision sha256:HASH --format json` | Self-only v2 (legacy) or v6 (v5) declarations; no native-home lookup or launch |
-| Declared v5 target | `"$pulse_scratch/bin/pulse" me --local-unsigned --view environment --member EXACT_ID --card ABS --revision sha256:HASH --format json` | v7 target-only declarations, actual caller unchanged; direct manager or explicit self only |
-| Caller discovery | `"$pulse_scratch/bin/pulse" me --local-unsigned --view discovery --card ABS --revision sha256:HASH --sources ABS --sources-revision sha256:HASH --root ABS --format json` | v2 JSON from explicitly pinned local cards; no remote retrieval |
-| Declared routes | `"$pulse_scratch/bin/pulse" me --local-unsigned --view routes --card ABS --revision sha256:HASH --format json` | v4 JSON with hierarchy, declared DM descriptors and room routes |
-| One-card hierarchy | `"$pulse_scratch/bin/pulse" me --local-unsigned --view hierarchy --card ABS --revision sha256:HASH --format json` | v3 JSON with caller-relative relationships from one v3/v4 product card |
-| Declared governance | `"$pulse_scratch/bin/pulse" me --local-unsigned --view governance --card ABS --revision sha256:HASH --format json` | v5 JSON with declared owner public records and meta-keeper reference from one v3/v4/v5 product card; no authority verification |
+| Pulse build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$pulse_scratch/bin/haligward-pulse" ./cmd/haligward-pulse` | Scratch executable outside the checkout |
+| Pulse compatibility build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$pulse_scratch/bin/pulse" ./cmd/pulse` | Compatibility executable with the same CLI behavior |
+| Build provenance | `git rev-parse HEAD`; `git status --porcelain`; `go version -m "$pulse_scratch/bin/haligward-pulse"` | For an exact-commit claim, require `-trimpath=true`, clean source before/after build and `vcs.revision` matching the selected head with `vcs.modified=false`; a mismatching or missing stamp leaves attribution unverified |
+| Pulse query | `"$pulse_scratch/bin/haligward-pulse" me --local-unsigned --card ABS --revision sha256:HASH --format json` | Self-only JSON or safe refusal; exact content pin and public `HALIGWARD_PULSE_AGENT` context (legacy fallbacks above) |
+| Declared environment | `"$pulse_scratch/bin/haligward-pulse" me --local-unsigned --view environment --card ABS --revision sha256:HASH --format json` | Self-only v2 (legacy) or v6 (v5) declarations; no native-home lookup or launch |
+| Declared v5 target | `"$pulse_scratch/bin/haligward-pulse" me --local-unsigned --view environment --member EXACT_ID --card ABS --revision sha256:HASH --format json` | v7 target-only declarations, actual caller unchanged; direct manager or explicit self only |
+| Caller discovery | `"$pulse_scratch/bin/haligward-pulse" me --local-unsigned --view discovery --card ABS --revision sha256:HASH --sources ABS --sources-revision sha256:HASH --root ABS --format json` | v2 JSON from explicitly pinned local cards; no remote retrieval |
+| Declared routes | `"$pulse_scratch/bin/haligward-pulse" me --local-unsigned --view routes --card ABS --revision sha256:HASH --format json` | v4 JSON with hierarchy, declared DM descriptors and room routes |
+| One-card hierarchy | `"$pulse_scratch/bin/haligward-pulse" me --local-unsigned --view hierarchy --card ABS --revision sha256:HASH --format json` | v3 JSON with caller-relative relationships from one v3/v4 product card |
+| Declared governance | `"$pulse_scratch/bin/haligward-pulse" me --local-unsigned --view governance --card ABS --revision sha256:HASH --format json` | v5 JSON with declared owner public records and meta-keeper reference from one v3/v4/v5 product card; no authority verification |
 | Go tests | `go test -p 2 -count=1 ./...` | All selected test lanes; isolated temporary fixtures |
 | Race checks | `go test -race -p 2 -count=1 ./...` | Race-enabled results for all packages |
 | Go vet | `go vet -p 2 ./...` | Static diagnostics |
@@ -153,8 +162,11 @@ On other systems select an existing protected scratch parent under your custody.
 The input reader still checks every ancestor; creating a private child under a
 shared writable parent does not satisfy that contract.
 
-The optional v3 integration lane takes an explicit source without copying its values:
-`CARD_V3_INTEGRATION_INPUT=/absolute/path/product-card.yaml go test -count=1 ./internal/cardv4 -run TestV3SuppliedCard`.
+The optional v3 integration lane selects the first non-empty
+`HALIGWARD_PULSE_V3_INTEGRATION_INPUT` → `ARCHON_PULSE_V3_INTEGRATION_INPUT` →
+`SWARMA_PULSE_V3_INTEGRATION_INPUT` → `CARD_V3_INTEGRATION_INPUT`, taking an
+explicit source without copying its values:
+`HALIGWARD_PULSE_V3_INTEGRATION_INPUT=/absolute/path/product-card.yaml go test -count=1 ./internal/cardv4 -run TestV3SuppliedCard`.
 That lane checks the recorded 9-member, 8-project, 4-profile baseline; it is skipped when no input is selected.
 
 The [specification DAG](docs/specs/knowledge-dag.json) maps these contracts to

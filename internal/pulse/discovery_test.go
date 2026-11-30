@@ -398,7 +398,7 @@ func TestDiscoveryRemoteLocatorCLIRefusalPreservesSources(t *testing.T) {
 		}
 		before[path] = witness{raw, info}
 	}
-	t.Setenv("A2A_AGENT", "station_company_keeper")
+	setLegacyCallerAgent(t, "station_company_keeper")
 	args := []string{"me", "--local-unsigned", "--view", "discovery", "--card", s.card, "--revision", s.revision, "--format", "json", "--sources", s.sources, "--sources-revision", s.sourcesRevision, "--root", s.root}
 	var out, diag bytes.Buffer
 	if code := Run(args, &out, &diag); code != 1 || out.Len() != 0 || diag.String() != "RULE card_invalid: $\n" {

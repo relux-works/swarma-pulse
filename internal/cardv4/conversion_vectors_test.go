@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/relux-works/swarma-pulse/internal/cardpublish"
+	"github.com/relux-works/haligward-pulse/internal/cardpublish"
 )
 
 // The same source/API gate admits complete conversion/publication and denies

@@ -2,7 +2,7 @@
 package main
 
 import (
-	"github.com/relux-works/swarma-pulse/internal/pulse"
+	"github.com/relux-works/haligward-pulse/internal/pulse"
 	"os"
 )
 

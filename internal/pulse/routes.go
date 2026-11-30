@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 // currentRoomRoutes consumes an already validated card and the graph's returned

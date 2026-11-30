@@ -6,7 +6,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 func cardHeader(c object) object {

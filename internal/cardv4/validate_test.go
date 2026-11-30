@@ -88,10 +88,60 @@ func TestV3Sources(t *testing.T) {
 	}
 }
 
+func lookupV3IntegrationInput() string {
+	for _, key := range []string{"HALIGWARD_PULSE_V3_INTEGRATION_INPUT", "ARCHON_PULSE_V3_INTEGRATION_INPUT", "SWARMA_PULSE_V3_INTEGRATION_INPUT", "CARD_V3_INTEGRATION_INPUT"} {
+		if path := os.Getenv(key); path != "" {
+			return path
+		}
+	}
+	return ""
+}
+
+func TestV3IntegrationInputEnvFallback(t *testing.T) {
+	keys := []string{"HALIGWARD_PULSE_V3_INTEGRATION_INPUT", "ARCHON_PULSE_V3_INTEGRATION_INPUT", "SWARMA_PULSE_V3_INTEGRATION_INPUT", "CARD_V3_INTEGRATION_INPUT"}
+	for selected, key := range keys {
+		for _, higher := range []string{"empty", "unset"} {
+			t.Run(key+"/"+higher, func(t *testing.T) {
+				for _, k := range keys {
+					t.Setenv(k, "")
+				}
+				for i := 0; i < selected; i++ {
+					if higher == "unset" {
+						if err := os.Unsetenv(keys[i]); err != nil {
+							t.Fatal(err)
+						}
+					}
+				}
+				for i := selected; i < len(keys); i++ {
+					t.Setenv(keys[i], "/synthetic/"+keys[i]+".yaml")
+				}
+				if got, want := lookupV3IntegrationInput(), "/synthetic/"+key+".yaml"; got != want {
+					t.Fatalf("input = %q; want %q", got, want)
+				}
+			})
+		}
+	}
+	for _, state := range []string{"empty", "unset"} {
+		t.Run("all/"+state, func(t *testing.T) {
+			for _, key := range keys {
+				t.Setenv(key, "")
+				if state == "unset" {
+					if err := os.Unsetenv(key); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
+			if got := lookupV3IntegrationInput(); got != "" {
+				t.Fatalf("input = %q; want empty", got)
+			}
+		})
+	}
+}
+
 // This optional lane reads the explicitly supplied live v3 source without
 // printing or copying its facts into test artifacts.
 func TestV3SuppliedCard(t *testing.T) {
-	path := os.Getenv("CARD_V3_INTEGRATION_INPUT")
+	path := lookupV3IntegrationInput()
 	if path == "" {
 		t.Skip("external source not selected")
 	}

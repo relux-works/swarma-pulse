@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 func v4Fixture(t *testing.T) object {

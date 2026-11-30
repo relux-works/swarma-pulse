@@ -18,7 +18,7 @@ func environmentSourceAdmission(raw []byte) string {
 		return "syntax_error"
 	}
 	imports := map[string]bool{}
-	for _, path := range strings.Fields("crypto/sha256 encoding/hex encoding/json errors path/filepath strings time unicode unicode/utf8 sort github.com/relux-works/swarma-pulse/internal/cardv4") {
+	for _, path := range strings.Fields("crypto/sha256 encoding/hex encoding/json errors path/filepath strings time unicode unicode/utf8 sort github.com/relux-works/haligward-pulse/internal/cardv4") {
 		imports[path] = true
 	}
 	aliases := map[string]string{}
@@ -39,7 +39,7 @@ func environmentSourceAdmission(raw []byte) string {
 	}
 	apis := map[string]map[string]bool{
 		"time": {"Time": true, "RFC3339Nano": true},
-		"github.com/relux-works/swarma-pulse/internal/cardv4": {"Parse": true, "ParseGovernanceSnapshot": true, "EnvironmentRelative": true, "CheckEnvironmentExtension": true, "DeclaredMXID": true, "ValidateCompanyCore": true, "Validate": true, "Options": true, "ParseLocalSnapshot": true},
+		"github.com/relux-works/haligward-pulse/internal/cardv4": {"Parse": true, "ParseGovernanceSnapshot": true, "EnvironmentRelative": true, "CheckEnvironmentExtension": true, "DeclaredMXID": true, "ValidateCompanyCore": true, "Validate": true, "Options": true, "ParseLocalSnapshot": true},
 	}
 	verdict := ""
 	ast.Inspect(f, func(n ast.Node) bool {

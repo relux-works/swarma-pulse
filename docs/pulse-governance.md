@@ -6,16 +6,23 @@ The explicit governance view reads one pinned product card and returns declared 
 
 Use the supported fixed Go toolchain and existing build instructions. The explicit query is:
 
-    pulse me --local-unsigned --view governance --card /absolute/product-card.yaml --revision sha256:LOWERCASE64HEX --format json
+    haligward-pulse me --local-unsigned --view governance --card /absolute/product-card.yaml --revision sha256:LOWERCASE64HEX --format json
 
-There is no caller, clock, key, policy or member override. The current A2A_AGENT localpart must match exactly one chat-admitted agent declaration. A human contact cannot become a caller. Existing separately admitted nonconversational service callers retain their constraints. Blank, invalid, unknown and ambiguous contexts refuse. A full MXID is not a localpart selector.
+There is no caller, clock, key, policy or member override. Caller context uses the
+first non-empty `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` →
+`SWARMA_PULSE_AGENT` → `A2A_AGENT`. All four remain unverified local claims under
+`single-user local trust`, not cryptographic proof. The selected localpart must
+match exactly one chat-admitted agent declaration. A human contact cannot become
+a caller. Existing separately admitted nonconversational service callers retain
+their constraints. Blank, invalid, unknown and ambiguous contexts refuse. A full
+MXID is not a localpart selector.
 
 Input is product-card/v3, product-card/v4 or [product-card/v5](format-v5.md). Company cards are unsupported. The complete selected document is validated before output, including unselected principals/keys. V4/v5 local declarations are checked while source attestations and external star reservations remain unverified. Legacy v3/v4 output always has undeclared governance; legacy extension names are not interpreted as v5 fields.
 
-The same UID/effective-UID, invoking-owner regular-file, no-write-by-others, safe nonsymlink path and1MiB bounds from the [query contract](../agents/skills/swarma-pulse/references/query-contract.md) apply. All selectors are explicit. Discovery source/root selectors refuse for governance. No referenced path, public-key store, network, account or runtime is accessed. The query performs no write.
+The same UID/effective-UID, invoking-owner regular-file, no-write-by-others, safe nonsymlink path and1MiB bounds from the [query contract](../agents/skills/haligward-pulse/references/query-contract.md) apply. All selectors are explicit. Discovery source/root selectors refuse for governance. No referenced path, public-key store, network, account or runtime is accessed. The query performs no write.
 
 Default, hierarchy, routes and discovery keep their versions and reject v5.
-The explicit [environment view](../agents/skills/swarma-pulse/references/environment-v5.md)
+The explicit [environment view](../agents/skills/haligward-pulse/references/environment-v5.md)
 also accepts strict v5 with distinct self/target schemas. Governance output is unchanged;
 valid pulse declarations are checked but never projected here.
 

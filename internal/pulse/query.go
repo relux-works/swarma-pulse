@@ -12,7 +12,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 const knownLimit = "caller not cryptographically verified; single-user local trust"

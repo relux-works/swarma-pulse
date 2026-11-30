@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 var fixedTime = time.Date(2026, 10, 31, 8, 0, 0, 0, time.UTC)
@@ -349,7 +349,7 @@ func TestCLIControlsAndEffects(t *testing.T) {
 	dir := ownDirectory(t)
 	p := writeFixture(t, dir, raw)
 	args := []string{"me", "--local-unsigned", "--card", p, "--revision", "sha256:" + digest(raw), "--format", "json"}
-	t.Setenv("A2A_AGENT", "station_aurora_keeper")
+	setLegacyCallerAgent(t, "station_aurora_keeper")
 	var out, diagnostics bytes.Buffer
 	if code := Run(args, &out, &diagnostics); code != 0 || diagnostics.Len() != 0 || !json.Valid(out.Bytes()) {
 		t.Fatal(code, out.String(), diagnostics.String())

@@ -3,7 +3,7 @@ package pulse
 import (
 	"time"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 // Only the explicit environment selector admits v5. The initial parse selects

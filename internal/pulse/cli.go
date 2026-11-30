@@ -71,15 +71,26 @@ func parseSelectors(args []string) (selectors, error) {
 	return selectors{card: values["card"], revision: values["revision"], view: values["view"], sources: values["sources"], sourcesRevision: values["sources-revision"], root: values["root"], member: values["member"]}, nil
 }
 
+// lookupCallerAgent returns the first non-empty local caller claim.
+func lookupCallerAgent() string {
+	for _, key := range []string{"HALIGWARD_PULSE_AGENT", "ARCHON_PULSE_AGENT", "SWARMA_PULSE_AGENT", "A2A_AGENT"} {
+		if agent := os.Getenv(key); agent != "" {
+			return agent
+		}
+	}
+	return ""
+}
+
 // Run requires affirmative unsigned mode before reading OS context or any file.
-// A2A_AGENT is an unverified local claim, not a trust anchor or cryptographic proof.
+// HALIGWARD_PULSE_AGENT, ARCHON_PULSE_AGENT, SWARMA_PULSE_AGENT and A2A_AGENT
+// are unverified local claims under single-user local trust, not cryptographic proof.
 func Run(args []string, out, diagnostics io.Writer) int {
 	s, err := parseSelectors(args)
 	if err != nil {
 		fmt.Fprintln(diagnostics, err)
 		return 2
 	}
-	return runSelected(s, os.Getuid(), os.Geteuid(), os.Getenv("A2A_AGENT"), time.Now(), out, diagnostics)
+	return runSelected(s, os.Getuid(), os.Geteuid(), lookupCallerAgent(), time.Now(), out, diagnostics)
 }
 func runSelected(s selectors, uid, euid int, agent string, now time.Time, out, diagnostics io.Writer) int {
 	if uid != euid {

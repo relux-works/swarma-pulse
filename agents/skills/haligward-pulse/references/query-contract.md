@@ -1,6 +1,6 @@
 # Pulse query contract
 
-`pulse me --local-unsigned` reads one explicit `product-card/v3` or `product-card/v4` snapshot and emits
+`haligward-pulse me --local-unsigned` (compatibility `pulse`) reads one explicit `product-card/v3` or `product-card/v4` snapshot and emits
 a self-only `pulse-view/v1` JSON document. It preserves the existing v3.1 reader
 semantics, including bounded YAML aliases and permitted legacy extensions. It
 never converts a card, changes its coordinates, contacts a service or writes an
@@ -18,6 +18,9 @@ identity or authority is verified.
 
 ## Build and invoke
 
+Build the canonical `cmd/haligward-pulse` entrypoint; `cmd/pulse` remains a
+compatibility entrypoint with the same CLI behavior.
+
 The initial target is a local Unix CLI, validated on macOS arm64. Use the module's
 fixed supported Go toolchain, at least Go 1.25.12 (the Go 1.26 branch requires
 1.26.5 or newer). No signature tool or cgo-backed account lookup is required.
@@ -31,7 +34,7 @@ revision or selects a release.
 For an exact-commit build claim, select a signed commit in a clean standalone
 clone with its own `.git` directory, rather than a linked worktree. Record
 `git rev-parse HEAD` and `git status --porcelain` before building, then read
-back the actual executable with `go version -m .temp/bin/pulse` and recheck the
+back the actual executable with `go version -m .temp/bin/haligward-pulse` and recheck the
 source status. Require `-trimpath=true`, `vcs.revision` equal to the selected
 head and `vcs.modified=false`, with clean source before and after. For this
 supported Go/Git build route, uncommitted tracked-file changes or non-ignored
@@ -62,16 +65,18 @@ signature verification, independent review or product checks.
 
 ```sh
 mkdir -p .temp/bin
-GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/pulse ./cmd/pulse
-go version -m .temp/bin/pulse
+GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/haligward-pulse ./cmd/haligward-pulse
+go version -m .temp/bin/haligward-pulse
 # Select an existing owner-held card and its independently checked byte digest.
-.temp/bin/pulse me --local-unsigned \
+.temp/bin/haligward-pulse me --local-unsigned \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST \
   --format json
 ```
 
-The invoking session supplies its existing public `A2A_AGENT` localpart. Pulse
+The invoking session supplies its existing public caller localpart through the
+first non-empty `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` →
+`SWARMA_PULSE_AGENT` → `A2A_AGENT`. Pulse
 compares that string exactly with each chat member's declared/default
 `binding.identity_prefix + member.id`. Exactly one match is required in the one
 card. It uses the declared connection's server name for the full Matrix name.
@@ -99,7 +104,8 @@ and the exact limitation:
 
 > caller not cryptographically verified; single-user local trust
 
-`A2A_AGENT` is an unverified claim. Another process with the same OS identity can
+All four environment variables are unverified local claims under
+`single-user local trust`, not cryptographic proof. Another process with the same OS identity can
 select another valid member by changing its environment; this mode cannot detect
 that impersonation. Self-only projection is not filesystem isolation or authority
 to act on the returned facts. Raw card access remains governed by OS permissions.
@@ -153,7 +159,7 @@ domains, references, reporting lines and duplicate chat identities. V4 aliases,
 merges, tags, nulls and unknown fields refuse `card_invalid`; v3 keeps its existing
 legacy reader semantics.
 
-For chat members, `A2A_AGENT` must equal the exact localpart of the declared
+For chat members, the selected caller localpart must equal the exact localpart of the declared
 `legacy-exact` MXID or of the `domain-star-v1` name:
 `DOMAIN_PRODUCT_PROJECT_ROLECODE_STAR`. Role codes are `keeper`, `orch`, `dev`,
 `tester`, `arch`, `reviewer`, `researcher` and `service`. Full MXIDs and unmatched
@@ -197,7 +203,7 @@ runtime, registration, installed profile and assignment observations stay unknow
 Add `--view hierarchy` to the explicit unsigned invocation:
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view hierarchy \
+.temp/bin/haligward-pulse me --local-unsigned --view hierarchy \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```
@@ -251,7 +257,7 @@ The separately selected routes view adds DM descriptors and room declarations.
 Add `--view environment` to the same invocation to request `pulse-view/v2`:
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view environment \
+.temp/bin/haligward-pulse me --local-unsigned --view environment \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```
@@ -389,7 +395,7 @@ local read, fetch or execution is inferred. Unsupplied remote entries report
 Invoke discovery only with all explicit source selectors:
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view discovery \
+.temp/bin/haligward-pulse me --local-unsigned --view discovery \
   --card /admitted/root/product/product-card.yaml \
   --revision sha256:EXACT_CARD_DIGEST \
   --sources /admitted/root/sources.json \
@@ -488,7 +494,7 @@ including its homeserver. A friendly short label may accompany that ID.
 | Field | Meaning | Use |
 | --- | --- | --- |
 | `self.resolved_name` | Full source-declared `@localpart:homeserver` | Retain the complete ID in shared display and when passing an account identifier to a consumer. |
-| `caller.agent` | Unverified local `A2A_AGENT` context | Keep its existing meaning; it is not a qualified account address or authentication proof. |
+| `caller.agent` | Unverified local caller context from the environment fallback chain | Keep its existing meaning; it is not a qualified account address or authentication proof. |
 | `member` and `self.key` | Logical `product/member` key | Identify the logical member independently of its Matrix account or friendly label. |
 
 For example, `@station_beacon_orch:alpha.example` and
@@ -550,7 +556,7 @@ actual company/product adoption.
 Add `--view routes` to the explicit unsigned invocation:
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view routes \
+.temp/bin/haligward-pulse me --local-unsigned --view routes \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```

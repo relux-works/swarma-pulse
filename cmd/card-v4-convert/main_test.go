@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/relux-works/swarma-pulse/internal/cardtest"
+	"github.com/relux-works/haligward-pulse/internal/cardtest"
 )
 
 const fixtures = "../../docs/fixtures/v4/full"

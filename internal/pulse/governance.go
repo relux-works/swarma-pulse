@@ -4,7 +4,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 // The explicit selector alone admits v5. Reparse original bytes with the strict

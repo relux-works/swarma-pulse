@@ -1,7 +1,9 @@
-# Archon Pulse knowledge DAG
+# Haligward Pulse knowledge DAG
 
-Axiloom project `archon-pulse` records the source contracts and their epistemic
-dependencies. Each derived node has a six-section rule inventory, explicit maturity
+Axiloom project `proj_xd5glidyhdre7dpgbkmv47uoum` holds the source contracts
+and their epistemic dependencies. The pinned 2026-11-27 audit snapshot in
+`knowledge-dag.json` records the project under its historical slug `archon-pulse`
+and remains unchanged. Each derived node has a six-section rule inventory, explicit maturity
 and implementation disposition, exact source hashes, and complete source blobs.
 The [machine-readable index](knowledge-dag.json) pins every accepted revision.
 

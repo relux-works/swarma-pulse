@@ -53,7 +53,7 @@ func TestFederatedLocalContextAmbiguity(t *testing.T) {
 	dir := ownDirectory(t)
 	path := writeFixture(t, dir, raw)
 	args := []string{"me", "--local-unsigned", "--card", path, "--revision", "sha256:" + digest(raw), "--format", "json"}
-	t.Setenv("A2A_AGENT", agent)
+	setLegacyCallerAgent(t, agent)
 	var out, diagnostics bytes.Buffer
 	if code := Run(args, &out, &diagnostics); code != 0 || diagnostics.Len() != 0 {
 		t.Fatal("unique-domain positive control", code, out.String(), diagnostics.String())

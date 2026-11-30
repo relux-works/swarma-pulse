@@ -1,12 +1,12 @@
 # Pulse local member query
 
-`pulse me --local-unsigned` reads one explicit `product-card/v3` or `product-card/v4` snapshot and emits
+`haligward-pulse me --local-unsigned` (compatibility `pulse`) reads one explicit `product-card/v3` or `product-card/v4` snapshot and emits
 a self-only `pulse-view/v1` JSON document. It preserves the existing v3.1 reader
 semantics, including bounded YAML aliases and permitted legacy extensions. It
 never converts a card, changes its coordinates, contacts a service or writes an
 input. V4 checks strict syntax and the complete local declaration, while marking
 external source attestations and star reservations unverified. See the
-[v4 self-only snapshot contract](../agents/skills/swarma-pulse/references/query-contract.md#v4-self-only-snapshot)
+[v4 self-only snapshot contract](../agents/skills/haligward-pulse/references/query-contract.md#v4-self-only-snapshot)
 for identity resolution and refusal behavior. V4 environment and discovery views
 remain unsupported. Existing v4 admission tools and the signed-caller design
 remain separate contracts.
@@ -21,10 +21,13 @@ For declared owners, public key records and a meta-keeper reference from one
 pinned v3/v4/v5 product card, select the explicit
 [governance view](pulse-governance.md), returning `pulse-view/v5`.
 The default, hierarchy, routes and discovery selectors retain their formats and reject v5 cards.
-The explicit environment view additionally supports the [v5 self/target contract](../agents/skills/swarma-pulse/references/environment-v5.md). Public records
+The explicit environment view additionally supports the [v5 self/target contract](../agents/skills/haligward-pulse/references/environment-v5.md). Public records
 remain declarations, not verified identity or signing authority.
 
 ## Build and invoke
+
+Build the canonical `cmd/haligward-pulse` entrypoint; `cmd/pulse` remains a
+compatibility entrypoint with the same CLI behavior.
 
 The initial target is a local Unix CLI, validated on macOS arm64. Use the module's
 fixed supported Go toolchain, at least Go 1.25.12 (the Go 1.26 branch requires
@@ -32,20 +35,22 @@ fixed supported Go toolchain, at least Go 1.25.12 (the Go 1.26 branch requires
 
 For build provenance and path-independence details, see the
 [canonical guidance](
-../agents/skills/swarma-pulse/references/query-contract.md#build-and-invoke).
+../agents/skills/haligward-pulse/references/query-contract.md#build-and-invoke).
 
 ```sh
 mkdir -p .temp/bin
-GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/pulse ./cmd/pulse
-go version -m .temp/bin/pulse
+GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/haligward-pulse ./cmd/haligward-pulse
+go version -m .temp/bin/haligward-pulse
 # Select an existing owner-held card and its independently checked byte digest.
-.temp/bin/pulse me --local-unsigned \
+.temp/bin/haligward-pulse me --local-unsigned \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST \
   --format json
 ```
 
-The invoking session supplies its existing public `A2A_AGENT` localpart. Pulse
+The invoking session supplies its existing public caller localpart through the
+first non-empty `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` →
+`SWARMA_PULSE_AGENT` → `A2A_AGENT`. Pulse
 compares that string exactly with each chat member's declared/default
 `binding.identity_prefix + member.id`. Exactly one match is required in the one
 card. It uses the declared connection's server name for the full Matrix name.
@@ -73,7 +78,8 @@ and the exact limitation:
 
 > caller not cryptographically verified; single-user local trust
 
-`A2A_AGENT` is an unverified claim. Another process with the same OS identity can
+All four environment variables are unverified local claims under
+`single-user local trust`, not cryptographic proof. Another process with the same OS identity can
 select another valid member by changing its environment; this mode cannot detect
 that impersonation. Self-only projection is not filesystem isolation or authority
 to act on the returned facts. Raw card access remains governed by OS permissions.
@@ -126,10 +132,10 @@ same-level peers, nearest-first superiors, direct reports and descendants, with
 exact full MXIDs and unresolved external-parent boundaries. It reads only the
 selected card; all supplied members are validated before projection. V4 retains
 its local-declarations-only validation limitation. See the
-[complete hierarchy output and refusal contract](../agents/skills/swarma-pulse/references/query-contract.md#one-card-hierarchy-view).
+[complete hierarchy output and refusal contract](../agents/skills/haligward-pulse/references/query-contract.md#one-card-hierarchy-view).
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view hierarchy \
+.temp/bin/haligward-pulse me --local-unsigned --view hierarchy \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```
@@ -138,11 +144,11 @@ its local-declarations-only validation limitation. See the
 
 Add `--view environment` to the same invocation. Legacy v3/company inputs return `pulse-view/v2`;
 strict v5 returns `pulse-view/v6`, or `pulse-view/v7` with an explicit `--member EXACT_ID`.
-The complete [v5 extension, shapes, selection and refusal contract](../agents/skills/swarma-pulse/references/environment-v5.md)
+The complete [v5 extension, shapes, selection and refusal contract](../agents/skills/haligward-pulse/references/environment-v5.md)
 uses a distinct target environment schema for nullable chat identities. The legacy contract below is unchanged:
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view environment \
+.temp/bin/haligward-pulse me --local-unsigned --view environment \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```
@@ -280,7 +286,7 @@ local read, fetch or execution is inferred. Unsupplied remote entries report
 Invoke discovery only with all explicit source selectors:
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view discovery \
+.temp/bin/haligward-pulse me --local-unsigned --view discovery \
   --card /admitted/root/product/product-card.yaml \
   --revision sha256:EXACT_CARD_DIGEST \
   --sources /admitted/root/sources.json \
@@ -385,7 +391,7 @@ including its homeserver. A friendly short label may accompany that ID.
 | Field | Meaning | Use |
 | --- | --- | --- |
 | `self.resolved_name` | Full source-declared `@localpart:homeserver` | Retain the complete ID in shared display and when passing an account identifier to a consumer. |
-| `caller.agent` | Unverified local `A2A_AGENT` context | Keep its existing meaning; it is not a qualified account address or authentication proof. |
+| `caller.agent` | Unverified local caller context from the environment fallback chain | Keep its existing meaning; it is not a qualified account address or authentication proof. |
 | `member` and `self.key` | Logical `product/member` key | Identify the logical member independently of its Matrix account or friendly label. |
 
 For example, `@station_beacon_orch:alpha.example` and
@@ -447,7 +453,7 @@ actual company/product adoption.
 Add `--view routes` to the explicit unsigned invocation:
 
 ```sh
-.temp/bin/pulse me --local-unsigned --view routes \
+.temp/bin/haligward-pulse me --local-unsigned --view routes \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```
@@ -492,4 +498,4 @@ null first. Only identical full eight-field entries collapse; role/scope differe
 survive. No declaration establishes alias resolution, existence, admission, JOIN,
 transport readiness or authority.
 
-See the shipped skill's [complete query contract](../agents/skills/swarma-pulse/references/query-contract.md#declared-routes-view).
+See the shipped skill's [complete query contract](../agents/skills/haligward-pulse/references/query-contract.md#declared-routes-view).

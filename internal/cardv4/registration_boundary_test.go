@@ -61,7 +61,7 @@ func (r *registrationAdmission) admit(raw []byte, core bool) bool {
 	accepted := true
 	// Core uses its existing pure-source admission checker. The only admitted
 	// local imports in the adapters are the two packages scanned by run above.
-	allow := words("bytes crypto/sha256 encoding/hex errors io io/fs os path/filepath encoding/json flag fmt github.com/relux-works/swarma-pulse/internal/cardv4 github.com/relux-works/swarma-pulse/internal/cardpublish")
+	allow := words("bytes crypto/sha256 encoding/hex errors io io/fs os path/filepath encoding/json flag fmt github.com/relux-works/haligward-pulse/internal/cardv4 github.com/relux-works/haligward-pulse/internal/cardpublish")
 	if core && !admittedSource(raw, false, &processSpy{}) {
 		accepted = false
 	}

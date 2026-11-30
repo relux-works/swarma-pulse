@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/relux-works/swarma-pulse/internal/cardv4"
+	"github.com/relux-works/haligward-pulse/internal/cardv4"
 )
 
 func v5EnvironmentFixture(t *testing.T) object {
@@ -191,7 +191,7 @@ func TestV5EnvironmentCLIPhaseOrder(t *testing.T) {
 	raw := encode(t, c)
 	path := writeFixture(t, ownDirectory(t), raw)
 	args := []string{"me", "--local-unsigned", "--view", "environment", "--member", "vault_dev", "--card", path, "--revision", "sha256:" + digest(raw), "--format", "json"}
-	t.Setenv("A2A_AGENT", "station_storage_orch")
+	setLegacyCallerAgent(t, "station_storage_orch")
 	var out, diag bytes.Buffer
 	if code := Run(args, &out, &diag); code != 0 || diag.Len() != 0 {
 		t.Fatal(code, diag.String())

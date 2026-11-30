@@ -353,7 +353,7 @@ func TestRoutesCLI(t *testing.T) {
 	path := writeFixture(t, dir, raw)
 	before, _ := os.Stat(path)
 	args := []string{"me", "--local-unsigned", "--view", "routes", "--card", path, "--revision", "sha256:" + digest(raw), "--format", "json"}
-	t.Setenv("A2A_AGENT", "station_aurora_keeper")
+	setLegacyCallerAgent(t, "station_aurora_keeper")
 	var out, diagnostics bytes.Buffer
 	if code := Run(args, &out, &diagnostics); code != 0 || diagnostics.Len() != 0 || !json.Valid(out.Bytes()) {
 		t.Fatal(code, diagnostics.String())

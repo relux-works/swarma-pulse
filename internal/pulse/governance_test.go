@@ -403,7 +403,7 @@ func TestGovernanceCLIAndPreservation(t *testing.T) {
 		t.Fatal(err)
 	}
 	args := []string{"me", "--local-unsigned", "--view", "governance", "--card", path, "--revision", "sha256:" + digest(raw), "--format", "json"}
-	t.Setenv("A2A_AGENT", "station_beacon_orch")
+	setLegacyCallerAgent(t, "station_beacon_orch")
 	var out, diagnostics bytes.Buffer
 	if code := Run(args, &out, &diagnostics); code != 0 || diagnostics.Len() != 0 {
 		t.Fatal(code, diagnostics.String())
@@ -488,7 +488,7 @@ func TestGovernanceReviewRefusals(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		t.Setenv("A2A_AGENT", "station_beacon_orch")
+		setLegacyCallerAgent(t, "station_beacon_orch")
 		args := []string{"me", "--local-unsigned", "--view", "governance", "--card", path, "--revision", "sha256:" + digest(raw), "--format", "json"}
 		var out, diagnostics bytes.Buffer
 		code := Run(args, &out, &diagnostics)

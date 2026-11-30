@@ -1,4 +1,4 @@
-module github.com/relux-works/swarma-pulse
+module github.com/relux-works/haligward-pulse
 
 go 1.25.12
 

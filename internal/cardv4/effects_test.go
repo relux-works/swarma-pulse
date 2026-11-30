@@ -37,7 +37,7 @@ func admittedSource(src []byte, cli bool, spy *processSpy) bool {
 		pure[path] = true
 	}
 	if cli {
-		for _, p := range []string{"os", "flag", "github.com/relux-works/swarma-pulse/internal/cardv4"} {
+		for _, p := range []string{"os", "flag", "github.com/relux-works/haligward-pulse/internal/cardv4"} {
 			pure[p] = true
 		}
 	}

@@ -13,7 +13,7 @@ format. Design acceptance does not establish implementation or live adoption.
 
 Use the current [v4 format](../../format-v4.md), [v5 format](../../format-v5.md),
 [query contract](../../pulse.md), [governance view](../../pulse-governance.md) and
-[v5 environment contract](../../../agents/skills/swarma-pulse/references/environment-v5.md)
+[v5 environment contract](../../../agents/skills/haligward-pulse/references/environment-v5.md)
 for supported behavior. The [knowledge DAG](../knowledge-dag.json) records the
 Axiloom revisions, dependencies, maturity and exact source pins for both current
 contracts and deferred designs.
