@@ -1,0 +1,593 @@
+{
+  "schema": "axiloom-spec-graph/v2",
+  "project_id": "proj_xd5glidyhdre7dpgbkmv47uoum",
+  "project_slug": "haligward-pulse",
+  "project_name": "Haligward Pulse",
+  "board_seq": 445,
+  "stats": {
+    "total_nodes": 27,
+    "by_type": {
+      "axiom": 1,
+      "conformance": 5,
+      "registry": 1,
+      "spec": 20
+    },
+    "by_state": {
+      "accepted": 27
+    },
+    "support_edges": 49
+  },
+  "nodes": [
+    {
+      "key": "AXIOM-001",
+      "entity_id": "ent_drhu3l6uzooukki6gkpa7dmv4m",
+      "type": "axiom",
+      "title": "AXIOM-001: Haligward Pulse — Desired Facts, Stable Seats \u0026 Explicit Authority Boundaries",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_242mwsvvj5zbkknackwp4x4mxq",
+      "depth": 0,
+      "file": "specs/AXIOM-001.md"
+    },
+    {
+      "key": "SPEC-002",
+      "entity_id": "ent_kbbsi36il7wmla4jovoovvfnaq",
+      "type": "spec",
+      "title": "SPEC-002: Product Cards, Stable Seats \u0026 Preservation Architecture",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 6,
+      "rev_id": "rev_sgz6l57dugnt6l5u5j3qgumq7m",
+      "depth": 1,
+      "file": "specs/SPEC-002.md"
+    },
+    {
+      "key": "SPEC-003",
+      "entity_id": "ent_fisrdux4zj37ibjwuibun32ome",
+      "type": "spec",
+      "title": "SPEC-003: Product-Card v3.1 Source Reader \u0026 Explicit Compatibility",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_m2usfigmjqdy77aemmppgmzjj4",
+      "depth": 2,
+      "file": "specs/SPEC-003.md"
+    },
+    {
+      "key": "SPEC-004",
+      "entity_id": "ent_jngy3m4cityu6wybfq5gtidvw4",
+      "type": "spec",
+      "title": "SPEC-004: Closed product-card/v4 Format \u0026 Admission Premises",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_qo7oupeecjrxuxp2ohcq3a57ju",
+      "depth": 3,
+      "file": "specs/SPEC-004.md"
+    },
+    {
+      "key": "SPEC-005",
+      "entity_id": "ent_4qwwnkmi33ddndl34ljdawzxpa",
+      "type": "spec",
+      "title": "SPEC-005: Read-Only Card Validator, Rooted Layout \u0026 Deterministic Diagnostics",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_6uewqwihdwurfkzkblelgxy4ee",
+      "depth": 5,
+      "file": "specs/SPEC-005.md"
+    },
+    {
+      "key": "SPEC-006",
+      "entity_id": "ent_k26rkks6u2g7pgo5bku4hnuunu",
+      "type": "spec",
+      "title": "SPEC-006: Explicit v3-to-v4 Conversion \u0026 Atomic Destination Publication",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_57huhpyapfs6yl56edv2k3up44",
+      "depth": 6,
+      "file": "specs/SPEC-006.md"
+    },
+    {
+      "key": "SPEC-007",
+      "entity_id": "ent_krsrn4q3dn37csotrzewadnzru",
+      "type": "spec",
+      "title": "SPEC-007: Read-Only Pilot Change Checker \u0026 Exact Byte-for-Byte Rollback Verification",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_wtmoqlzxmtv2lzmqqnxs44gjzm",
+      "depth": 7,
+      "file": "specs/SPEC-007.md"
+    },
+    {
+      "key": "SPEC-008",
+      "entity_id": "ent_yu45ewu53ay4kwdbrlviyi45aa",
+      "type": "spec",
+      "title": "SPEC-008: Explicit Local Unsigned Self Query \u0026 Trusted Input Custody",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_pzgp535pjk6xzandyp43yhqsry",
+      "depth": 6,
+      "file": "specs/SPEC-008.md"
+    },
+    {
+      "key": "SPEC-009",
+      "entity_id": "ent_siyyltpx6vzsy3dqz3f2f6iipe",
+      "type": "spec",
+      "title": "SPEC-009: Legacy Declared Self Environment \u0026 Launch-Coordinate Boundary",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_brcx3eeyxbaufpt55wylpb445y",
+      "depth": 7,
+      "file": "specs/SPEC-009.md"
+    },
+    {
+      "key": "SPEC-010",
+      "entity_id": "ent_tmpqguklendrmsodmhfscyjdhu",
+      "type": "spec",
+      "title": "SPEC-010: Company Inventory (company-card/v1) \u0026 Explicit Pinned-Source Discovery",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_nul5acsosbxeoflcgqwwdi6acu",
+      "depth": 8,
+      "file": "specs/SPEC-010.md"
+    },
+    {
+      "key": "SPEC-011",
+      "entity_id": "ent_fk44rdovjxufh523dyfwvoljui",
+      "type": "spec",
+      "title": "SPEC-011: Caller-Relative One-Card Hierarchy (pulse-view/v3) \u0026 External-Parent Boundaries",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_h7aj5juf2xppm6epg5dk6qdovm",
+      "depth": 9,
+      "file": "specs/SPEC-011.md"
+    },
+    {
+      "key": "SPEC-012",
+      "entity_id": "ent_l4fo7ysv2q4pgo7dffbx6cbebu",
+      "type": "spec",
+      "title": "SPEC-012: Optional Paired Room Metadata \u0026 Declaration Preservation",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_uz4zj7mfq7pfqwcu2yf2detmhm",
+      "depth": 4,
+      "file": "specs/SPEC-012.md"
+    },
+    {
+      "key": "SPEC-013",
+      "entity_id": "ent_z2ksgqpxd3sx5akxceqjgrvd7q",
+      "type": "spec",
+      "title": "SPEC-013: Declared Directed DM Descriptors \u0026 Exact Room Routes (pulse-view/v4)",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_ky363c7tm2gcyd6gsctnxmfuke",
+      "depth": 10,
+      "file": "specs/SPEC-013.md"
+    },
+    {
+      "key": "SPEC-014",
+      "entity_id": "ent_pabroaeym6y2pspaa2rwkfpn6a",
+      "type": "spec",
+      "title": "SPEC-014: Canonical Public-Key Descriptors \u0026 Key-Purpose Separation",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_i2jhe76rqz3uoyjmpbjwtpixl4",
+      "depth": 4,
+      "file": "specs/SPEC-014.md"
+    },
+    {
+      "key": "SPEC-015",
+      "entity_id": "ent_rsxcfynisfldg6r44ctiatsyqm",
+      "type": "spec",
+      "title": "SPEC-015: Product-Card v5 Human Membership \u0026 Declared Governance (pulse-view/v5)",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_h2tw5y6ra6ex2fclw7quyrvewu",
+      "depth": 5,
+      "file": "specs/SPEC-015.md"
+    },
+    {
+      "key": "SPEC-016",
+      "entity_id": "ent_3tmz2f4b227c5anviyxpppe4yu",
+      "type": "spec",
+      "title": "SPEC-016: Product-Card v5 Self \u0026 Bounded Target Environment Projections (pulse-view/v6, v7)",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_cuhu5j7dzwnwmfbzzisiwdst7q",
+      "depth": 8,
+      "file": "specs/SPEC-016.md"
+    },
+    {
+      "key": "SPEC-017",
+      "entity_id": "ent_zn64im5ebzll4zg4wvuhq2m5gy",
+      "type": "spec",
+      "title": "SPEC-017: Full DNS \u0026 Compact Messaging Naming Contract and Deferred Resolver",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_knafiqb575yft2j7ukvdsxbtwa",
+      "depth": 2,
+      "file": "specs/SPEC-017.md"
+    },
+    {
+      "key": "SPEC-018",
+      "entity_id": "ent_q2mi7wsu33txxwfad45aa6kb5y",
+      "type": "spec",
+      "title": "SPEC-018: Deferred Product Host, Public Identity-Key Registry \u0026 Cross-Operator Custody",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_ilxyqa5aaqb4sq7mr4uvnzeeki",
+      "depth": 3,
+      "file": "specs/SPEC-018.md"
+    },
+    {
+      "key": "SPEC-019",
+      "entity_id": "ent_kuhpeeqiex3s7ceqbzwkvdczf4",
+      "type": "spec",
+      "title": "SPEC-019: Historical Signed-Caller Successor \u0026 Protected Source/Visibility Contract",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_aal7k5ydok4zslqjql2cjkwq24",
+      "depth": 7,
+      "file": "specs/SPEC-019.md"
+    },
+    {
+      "key": "SPEC-020",
+      "entity_id": "ent_fo4sbtydwqwmmcouddy6vjwpum",
+      "type": "spec",
+      "title": "SPEC-020: Deferred Messaging/Launcher Integration \u0026 Per-Member Migration Gates",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_i24t67ithfxerxb5uu3ok6qlvu",
+      "depth": 8,
+      "file": "specs/SPEC-020.md"
+    },
+    {
+      "key": "SPEC-021",
+      "entity_id": "ent_3vgfgsgffw6tzoxmxazxwbadqm",
+      "type": "spec",
+      "title": "SPEC-021: Skill Distribution, Reproducible Build Attribution \u0026 External Scratch Discipline",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_slzf5xuefh6r7eux6z7gmrvmce",
+      "depth": 7,
+      "file": "specs/SPEC-021.md"
+    },
+    {
+      "key": "REG-001",
+      "entity_id": "ent_2zoqpwtbvq235udrdbgjjhfwnu",
+      "type": "registry",
+      "title": "REG-001: Closed Rule Registry, Open Inputs \u0026 Implementation/Adoption Boundary Register",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_6a4lrrvn3ki2wdgeewaybnl3oy",
+      "depth": 9,
+      "file": "specs/REG-001.md"
+    },
+    {
+      "key": "CONF-001",
+      "entity_id": "ent_dsfyarkelydszftcgnz5o7rlta",
+      "type": "conformance",
+      "title": "CONF-001: V3/V4 Product-Card Conformance Corpus \u0026 Refusal Oracles",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 5,
+      "rev_id": "rev_ehsghf2eeamif7zokswa4syqhy",
+      "depth": 4,
+      "file": "specs/CONF-001.md"
+    },
+    {
+      "key": "CONF-002",
+      "entity_id": "ent_qy3ktifnnmovialulvo3fkvibe",
+      "type": "conformance",
+      "title": "CONF-002: Conversion, Atomic Publication \u0026 Pilot Change-Check Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_5ey6iniaczxgr46zdw7hnvgldy",
+      "depth": 8,
+      "file": "specs/CONF-002.md"
+    },
+    {
+      "key": "CONF-003",
+      "entity_id": "ent_5l5g5h6ee63ldab54xuchdqrkq",
+      "type": "conformance",
+      "title": "CONF-003: Pulse Local Query, Environment, Discovery, Hierarchy \u0026 Routes Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_74okc5xi4hoiyzlmejssn5fofu",
+      "depth": 11,
+      "file": "specs/CONF-003.md"
+    },
+    {
+      "key": "CONF-004",
+      "entity_id": "ent_2jv4rydjqu4av25immzn57znia",
+      "type": "conformance",
+      "title": "CONF-004: Product-Card v5 Public Keys, Governance \u0026 Bounded Environment Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_lvrcdb52yxghydd4dhgksf256i",
+      "depth": 9,
+      "file": "specs/CONF-004.md"
+    },
+    {
+      "key": "CONF-005",
+      "entity_id": "ent_jre2gwydvpobjbmakt2wjod24e",
+      "type": "conformance",
+      "title": "CONF-005: Naming Vectors, Static Capability Admission \u0026 Build-Qualification Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_fxcdyuo2jjy3qcwz5agodheq5u",
+      "depth": 10,
+      "file": "specs/CONF-005.md"
+    }
+  ],
+  "edges": [
+    {
+      "source": "AXIOM-001",
+      "target": "SPEC-002",
+      "kind": "supports"
+    },
+    {
+      "source": "CONF-001",
+      "target": "SPEC-005",
+      "kind": "supports"
+    },
+    {
+      "source": "REG-001",
+      "target": "CONF-005",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-017",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-018",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-020",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-003",
+      "target": "CONF-001",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-003",
+      "target": "SPEC-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-004",
+      "target": "CONF-001",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-004",
+      "target": "SPEC-005",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-004",
+      "target": "SPEC-012",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-004",
+      "target": "SPEC-014",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-004",
+      "target": "SPEC-015",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-005",
+      "target": "SPEC-006",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-005",
+      "target": "SPEC-008",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-006",
+      "target": "CONF-002",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-006",
+      "target": "SPEC-007",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-007",
+      "target": "CONF-002",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-007",
+      "target": "SPEC-020",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-009",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-011",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-019",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-021",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-009",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-009",
+      "target": "SPEC-010",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-009",
+      "target": "SPEC-016",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-010",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-010",
+      "target": "SPEC-011",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-011",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-011",
+      "target": "SPEC-013",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-012",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-012",
+      "target": "SPEC-013",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-013",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-014",
+      "target": "CONF-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-014",
+      "target": "SPEC-015",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-015",
+      "target": "CONF-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-015",
+      "target": "SPEC-016",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-016",
+      "target": "CONF-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-016",
+      "target": "REG-001",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-017",
+      "target": "CONF-005",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-017",
+      "target": "SPEC-018",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-017",
+      "target": "SPEC-020",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-018",
+      "target": "SPEC-019",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-019",
+      "target": "REG-001",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-020",
+      "target": "REG-001",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-021",
+      "target": "CONF-005",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-021",
+      "target": "REG-001",
+      "kind": "supports"
+    }
+  ]
+}
